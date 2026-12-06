@@ -12,8 +12,9 @@ detection:
     Image|endswith:
       - /crontab
     CommandLine|contains:
-      - " crontab -"
-      - " crontab -l"
+      - "crontab -"
+      - "crontab -e"
+      - "crontab -r"
   condition: selection
 
 falsepositives:

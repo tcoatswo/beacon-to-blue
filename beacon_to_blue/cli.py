@@ -48,7 +48,10 @@ def main() -> None:
             "assumptions": behavior.get("assumptions", []),
             "required_telemetry": behavior.get("required_telemetry", []),
             "timing_model": behavior.get("timing_model"),
-            "note": "Static rules match observables only; evaluate.py measures cadence separately.",
+            "note": (
+                "Static rules match observables only; cadence hunting drafts "
+                "(splunk_beacon_hunt.spl / kql_beacon_hunt.kql) and evaluate.py model periodicity separately."
+            ),
         }
         (out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
         print(out)

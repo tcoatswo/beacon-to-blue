@@ -24,10 +24,21 @@ jobs:
           beacon-to-blue --input spec/examples --validate-only
           beacon-to-blue --input spec/examples --out out/artifacts
           test -s out/artifacts/http_beacon_minimal/sigma_http.yml
+          test -s out/artifacts/http_beacon_minimal/splunk_beacon_hunt.spl
+          test -s out/artifacts/http_beacon_minimal/kql_beacon_hunt.kql
+          test -s out/artifacts/http_beacon_minimal/hunting_guide.md
           test -s out/artifacts/http_beacon_minimal/manifest.json
-          python -m beacon_to_blue.evaluate --behavior spec/examples/http_beacon_minimal.yml --positive datasets/malicious_like/http_beacon_minimal.jsonl --benign datasets/benign/http_lookalike.jsonl --out out/report.json
-          test -s out/report.json
+          test -s out/artifacts/dns_beacon_minimal/sigma_dns.yml
+          test -s out/artifacts/dns_beacon_minimal/suricata.rules
+          beacon-to-blue-eval --behavior spec/examples/http_beacon_minimal.yml --positive datasets/malicious_like/http_beacon_minimal.jsonl --benign datasets/benign/http_lookalike.jsonl --out out/report_http.json --markdown-out out/report_http.md
+          test -s out/report_http.json
+          test -s out/report_http.md
+          beacon-to-blue-eval --behavior spec/examples/dns_beacon_minimal.yml --positive datasets/malicious_like/dns_beacon_minimal.jsonl --benign datasets/benign/dns_lookalike.jsonl --out out/report_dns.json --markdown-out out/report_dns.md
+          test -s out/report_dns.json
+          test -s out/report_dns.md
       - name: Run simulator
         run: |
           python simulator/generate_events.py --out out/events.jsonl --count 10
+          python simulator/generate_events.py --mode periodic-dns --out out/dns_events.jsonl --count 10
           test -s out/events.jsonl
+          test -s out/dns_events.jsonl

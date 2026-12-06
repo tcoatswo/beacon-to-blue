@@ -67,6 +67,15 @@
               "minItems": 1,
               "uniqueItems": true
             },
+            "parent_image_contains": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
             "command_line_contains": {
               "type": "array",
               "items": {
@@ -96,6 +105,76 @@
               "items": {
                 "type": "string",
                 "minLength": 1
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "methods": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "GET",
+                  "POST",
+                  "PUT",
+                  "DELETE",
+                  "PATCH",
+                  "HEAD",
+                  "OPTIONS"
+                ]
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "user_agent_contains": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          },
+          "additionalProperties": false
+        },
+        "dns": {
+          "type": "object",
+          "properties": {
+            "domains": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "query_contains": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "record_types": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "A",
+                  "AAAA",
+                  "CNAME",
+                  "MX",
+                  "NS",
+                  "NULL",
+                  "PTR",
+                  "SOA",
+                  "SRV",
+                  "TXT"
+                ]
               },
               "minItems": 1,
               "uniqueItems": true
