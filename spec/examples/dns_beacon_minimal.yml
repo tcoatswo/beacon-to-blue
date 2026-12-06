@@ -1,0 +1,26 @@
+id: dns_beacon_minimal
+name: Periodic DNS TXT beacon to single domain
+description: A minimal periodic DNS TXT callback pattern, expressed defensively.
+tactics_techniques:
+  - TA0011
+  - T1071.004
+
+timing_model:
+  interval_s: 30
+  jitter_s: 5
+  min_samples: 3
+  notes: Fixed-ish DNS TXT polling cadence; compare against irregular resolver/SPF/DKIM lookups.
+
+observables:
+  dns:
+    domains: ["heartbeat.example.com"]
+    record_types: ["TXT"]
+
+false_positive_notes:
+  - Legitimate service discovery, SPF/DKIM/DMARC verification, or monitoring probes using TXT records.
+
+assumptions:
+  - Recursive DNS query logs include source host, queried domain, record type, and timezone-aware timestamp.
+
+required_telemetry:
+  - dns_query logs (host, dns_query, dns_record_type, ts)

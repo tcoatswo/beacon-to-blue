@@ -1,0 +1,5 @@
+{"ts": "2026-03-02T00:00:00Z", "host": "lab-2", "event_type": "network_dns", "dns_query": "heartbeat.example.com", "dns_record_type": "TXT"}
+{"ts": "2026-03-02T00:00:31Z", "host": "lab-2", "event_type": "network_dns", "dns_query": "heartbeat.example.com", "dns_record_type": "TXT"}
+{"ts": "2026-03-02T00:00:59Z", "host": "lab-2", "event_type": "network_dns", "dns_query": "heartbeat.example.com", "dns_record_type": "TXT"}
+{"ts": "2026-03-02T00:01:30Z", "host": "lab-2", "event_type": "network_dns", "dns_query": "heartbeat.example.com", "dns_record_type": "TXT"}
+{"ts": "2026-03-02T00:02:02Z", "host": "lab-2", "event_type": "network_dns", "dns_query": "heartbeat.example.com", "dns_record_type": "TXT"}
